@@ -17,6 +17,7 @@
         'purchase.php', 'purchase_course.php', 'payment_callback.php',
         'retrouver-mon-achat.php', 'desinscription.php', 'login.php',
         'register.php', 'verify-email.php', 'resend-verification.php', '404.php',
+        'search.php', 'my_comments.php', 'my_downloads.php', 'profile.php',
     ];
     $__robots = in_array($__self_page, $__noindex_pages, true)
         ? 'noindex, nofollow'
@@ -49,7 +50,52 @@
             ],
             'url'         => SITE_URL . '/biography.php',
         ],
+        [
+            '@type'       => 'Organization',
+            '@id'         => SITE_URL . '/#organization',
+            'name'        => SITE_NAME,
+            'alternateName' => 'Joie Enseignante — cours et ressources de littérature',
+            'url'         => SITE_URL . '/',
+            'logo'        => [
+                '@type'      => 'ImageObject',
+                'url'        => SITE_URL . '/img/favicon-512.png',
+                'width'      => 512,
+                'height'     => 512,
+            ],
+            'image'       => SITE_URL . '/img/bg/hero-1.jpg',
+            'description' => SITE_TAGLINE,
+            'founder'     => ['@id' => SITE_URL . '/#person'],
+            'address'     => [
+                '@type'           => 'PostalAddress',
+                'streetAddress'   => '03 BP 10',
+                'addressLocality' => 'Cotonou',
+                'addressCountry'  => 'BJ',
+            ],
+            'areaServed'  => ['@type' => 'Country', 'name' => 'Bénin'],
+            'knowsLanguage' => ['fr', 'fr-BJ'],
+            'sameAs'      => array_values(array_filter([
+                SOCIAL_FACEBOOK, SOCIAL_TWITTER, SOCIAL_LINKEDIN, SOCIAL_YOUTUBE, SOCIAL_INSTAGRAM,
+            ])),
+        ],
     ];
+    if (!empty($breadcrumbs) && is_array($breadcrumbs)) {
+        $__items = [];
+        foreach ($breadcrumbs as $i => $crumb) {
+            $__items[] = [
+                '@type'    => 'ListItem',
+                'position' => $i + 1,
+                'name'     => (string)$crumb[0],
+                'item'     => (string)$crumb[1],
+            ];
+        }
+        $__schema_graph[] = [
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => $__items,
+        ];
+    }
+    if (!empty($schema_course) && is_array($schema_course)) {
+        $__schema_graph[] = $schema_course;
+    }
     if ($__self_page === 'post.php' && !empty($post['id_post'])) {
         $__schema_graph[] = [
             '@type'            => 'ScholarlyArticle',
@@ -66,6 +112,13 @@
     }
     ?>
     <meta name="robots" content="<?= htmlspecialchars($__robots) ?>">
+    <?php if (GOOGLE_SITE_VERIFICATION !== ''): ?>
+    <meta name="google-site-verification" content="<?= htmlspecialchars(GOOGLE_SITE_VERIFICATION) ?>">
+    <?php endif; ?>
+    <?php
+    $__keywords = $page_keywords ?? 'littérature béninoise, cours de littérature, professeur de français, ressources pédagogiques, Cotonou, Bénin, Joie Enseignante';
+    ?>
+    <meta name="keywords" content="<?= htmlspecialchars($__keywords) ?>">
     <link rel="canonical" href="<?= htmlspecialchars($__canonical) ?>">
     <meta property="og:site_name" content="<?= htmlspecialchars(SITE_NAME) ?>">
     <meta property="og:type" content="<?= htmlspecialchars($__og_type) ?>">

@@ -2,7 +2,13 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "Biographie - Joie Enseignante";
+$page_title = "Sylvestre Djouamon, professeur de littérature | Joie Enseignante";
+$page_description = "Parcours de Sylvestre Djouamon, Maître-Assistant au département des Lettres Modernes (FLLAC) : recherche, enseignement et passion pour la littérature.";
+$page_keywords = "Sylvestre Djouamon, professeur de littérature, lettres modernes, FLLAC, enseignant Bénin, biographie";
+$breadcrumbs = [
+    ['Accueil', SITE_URL . '/'],
+    ['Biographie', SITE_URL . '/biography.php'],
+];
 
 include "../includes/header.php";
 ?>

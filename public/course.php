@@ -66,8 +66,27 @@ $full_access = $free
 $link_token  = $purchase ? $token : '';
 
 $objectifs = course_objectives($course);
-$page_title = $course['title'] . " - Cours - Joie Enseignante";
-$page_description = mb_substr(trim((string)$course['description']), 0, 160);
+$page_title = $course['title'] . " : cours en ligne | Joie Enseignante";
+$page_description = mb_substr(trim((string)$course['description']), 0, 158);
+$page_keywords = $course['title'] . ', cours de littérature, cours en ligne, chapitres PDF, vidéos pédagogiques, Joie Enseignante';
+$breadcrumbs = [
+    ['Accueil', SITE_URL . '/'],
+    ['Cours', SITE_URL . '/cours.php'],
+    [$course['title'], SITE_URL . '/course.php?id=' . (int)$course['id_course']],
+];
+$schema_course = [
+    '@type'       => 'Course',
+    'name'        => (string)$course['title'],
+    'description' => mb_substr(trim((string)$course['description']), 0, 300),
+    'url'         => SITE_URL . '/course.php?id=' . (int)$course['id_course'],
+    'inLanguage'  => 'fr',
+    'provider'    => ['@id' => SITE_URL . '/#organization'],
+    'hasCourseInstance' => [
+        '@type'       => 'CourseInstance',
+        'courseMode'  => 'online',
+        'inLanguage'  => 'fr',
+    ],
+];
 ?>
 <?php include "../includes/header.php"; ?>
 

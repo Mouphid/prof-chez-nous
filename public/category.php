@@ -19,7 +19,9 @@ if (!$category) {
     exit;
 }
 
-$page_title = htmlspecialchars($category['name']);
+$page_title = $category['name'] . ' : articles et analyses | Joie Enseignante';
+$page_description = 'Tous les articles de la rubrique ' . $category['name'] . ' sur Joie Enseignante : analyses, lectures et ressources pédagogiques en littérature.';
+$page_keywords = $category['name'] . ', articles, littérature, publications, Joie Enseignante';
 
 $stmt = $pdo->prepare("
     SELECT p.*, u.name as author_name,

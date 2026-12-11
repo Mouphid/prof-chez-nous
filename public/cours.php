@@ -3,8 +3,13 @@ require_once "../config/config.php";
 require_once "../includes/functions.php";
 require_once "../includes/courses.php";
 
-$page_title = "Cours - Joie Enseignante";
-$page_description = "Cours de littérature du professeur : chapitres en PDF et en vidéo, certains offerts en aperçu.";
+$page_title = "Cours de littérature et de français en ligne | Joie Enseignante";
+$page_description = "Cours structurés en chapitres : littérature africaine, analyse de textes et méthodologie. Chapitres en PDF et en vidéo, avec des aperçus gratuits.";
+$page_keywords = "cours de littérature, cours de français, cours en ligne Bénin, chapitres PDF, vidéos pédagogiques, analyse littéraire";
+$breadcrumbs = [
+    ['Accueil', SITE_URL . '/'],
+    ['Cours', SITE_URL . '/cours.php'],
+];
 
 $courses = $pdo->query("
     SELECT c.*,
@@ -38,7 +43,7 @@ if ($courses) {
     <div class="sbr-overlay"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 text-center">
         <span class="inline-block text-xs font-semibold text-accent-400 uppercase tracking-widest mb-3">Formation universitaire</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold font-display text-white">Cours du professeur</h1>
+        <h1 class="text-3xl sm:text-4xl font-extrabold font-display text-white">Cours de littérature et de français</h1>
         <p class="text-white/70 mt-4 text-base max-w-xl mx-auto">Ressources pédagogiques pour mes étudiants en littérature</p>
     </div>
 </div>

@@ -31,6 +31,11 @@ define('SITE_PHONE', $__reglages['site_phone'] ?? '+229 XX XX XX XX');
 define('SITE_ADDRESS', $__reglages['site_address'] ?? 'Cotonou, Bénin');
 define('SITE_TAGLINE', 'Plateforme pédagogique collaborative pour enseignants et étudiants');
 
+// ─── Référencement (SEO) ───
+// Code de vérification Google Search Console (méthode « balise HTML »).
+// Coller uniquement la valeur de l'attribut content, ex. : 'AbC123...'
+define('GOOGLE_SITE_VERIFICATION', getenv('GOOGLE_SITE_VERIFICATION') ?: '');
+
 // ─── Uploads ───
 define('UPLOAD_IMAGES', '../uploads/images/');
 define('UPLOAD_VIDEO', '../uploads/video/');

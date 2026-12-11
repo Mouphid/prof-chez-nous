@@ -2,7 +2,9 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "Accueil - Joie Enseignante";
+$page_title = "Cours de littérature et ressources pédagogiques | Joie Enseignante";
+$page_description = "Plateforme pédagogique du professeur Sylvestre Djouamon : cours de littérature, articles, documents PDF et vidéos pour enseignants et étudiants au Bénin.";
+$page_keywords = "cours de littérature, littérature béninoise, cours de français, ressources pédagogiques, professeur de littérature Bénin, documents PDF, Cotonou";
 
 $per_page = 4;
 
@@ -53,8 +55,8 @@ include "../includes/header.php";
                     Plateforme éducative dédiée aux enseignants
                 </span>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold leading-[1.08] mb-6 text-white">
-                    Bienvenue sur<br>
-                    <span class="text-accent-400"><?= SITE_NAME ?></span>
+                    Cours de littérature et<br>
+                    <span class="text-accent-400">ressources pédagogiques</span>
                 </h1>
                 <p class="text-base sm:text-lg text-gray-200/90 leading-relaxed mb-9 max-w-xl">
                     <?= SITE_TAGLINE ?>. Partagez, apprenez et grandissez ensemble dans un cadre bienveillant.

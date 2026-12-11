@@ -2,7 +2,13 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "Contact - Joie Enseignante";
+$page_title = "Contact | Joie Enseignante";
+$page_description = "Une question sur un cours, un document ou un achat ? Écrivez au professeur Sylvestre Djouamon via le formulaire de contact ou par e-mail.";
+$page_keywords = "contact Joie Enseignante, professeur littérature, question cours, assistance";
+$breadcrumbs = [
+    ['Accueil', SITE_URL . '/'],
+    ['Contact', SITE_URL . '/contact.php'],
+];
 
 $admin = $pdo->query("SELECT * FROM users WHERE role = 'admin' LIMIT 1")->fetch();
 

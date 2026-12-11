@@ -2,7 +2,9 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "Conditions de vente - Joie Enseignante";
+$page_title = "Conditions de vente | Joie Enseignante";
+$page_description = "Modalités d'achat, de paiement et d'accès aux documents PDF et aux cours en ligne de Joie Enseignante : prix en FCFA, accès immédiat, réclamations.";
+$page_keywords = "conditions de vente, achat document PDF, cours en ligne, paiement mobile money, FCFA, Joie Enseignante";
 
 include "../includes/header.php";
 ?>

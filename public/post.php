@@ -72,9 +72,19 @@ if ($user_id) {
 }
 $user_liked = $has_liked->fetchColumn() > 0;
 
-$page_title = $post['title'];
-$page_description = !empty($post['excerpt']) ? $post['excerpt'] : truncate(strip_tags($post['content']), 160);
+$__titre_seo = trim((string)$post['title']);
+if (mb_strlen($__titre_seo) > 60) {
+    $__titre_seo = rtrim(mb_substr($__titre_seo, 0, 57)) . '…';
+}
+$page_title = $__titre_seo . ' | Joie Enseignante';
+$page_description = mb_substr(trim(!empty($post['excerpt']) ? $post['excerpt'] : strip_tags((string)$post['content'])), 0, 158);
+$page_keywords = trim(($post['category_name'] ?? 'littérature') . ', ' . $post['title'] . ', littérature africaine, analyse littéraire, Joie Enseignante');
 $page_image = !empty($post['main_image']) ? SITE_URL . '/uploads/images/' . $post['main_image'] : null;
+$breadcrumbs = [
+    ['Accueil', SITE_URL . '/'],
+    ['Publications', SITE_URL . '/publications.php'],
+    [$post['title'], SITE_URL . '/post.php?id=' . (int)$post['id_post']],
+];
 
 $categories = $pdo->query("SELECT * FROM categories ORDER BY name")->fetchAll();
 

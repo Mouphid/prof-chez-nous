@@ -2,7 +2,9 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "Conditions générales d'utilisation (CGU) - Joie Enseignante";
+$page_title = "Conditions générales d'utilisation (CGU) | Joie Enseignante";
+$page_description = "Conditions générales d'utilisation du site joie-enseignante.com : accès aux services, responsabilités, propriété intellectuelle et données personnelles.";
+$page_keywords = "CGU, conditions d'utilisation, droits et obligations, Joie Enseignante";
 
 include "../includes/header.php";
 ?>

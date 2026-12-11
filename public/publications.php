@@ -2,7 +2,13 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "Publications - Joie Enseignante";
+$page_title = "Articles de littérature, culture et éducation | Joie Enseignante";
+$page_description = "Articles et analyses sur la littérature africaine et béninoise, la culture et l'enseignement : lectures, commentaires et documents à télécharger librement.";
+$page_keywords = "articles littérature, littérature africaine, analyse littéraire, culture béninoise, publications, enseignement, Joie Enseignante";
+$breadcrumbs = [
+    ['Accueil', SITE_URL . '/'],
+    ['Publications', SITE_URL . '/publications.php'],
+];
 
 $cat_filter = isset($_GET['cat']) ? (int)$_GET['cat'] : 0;
 $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
@@ -54,7 +60,7 @@ include "../includes/header.php";
     <div class="sbr-overlay"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 text-center">
         <span class="inline-block text-xs font-semibold text-accent-400 uppercase tracking-widest mb-3">Recherche &amp; partage</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold font-display text-white">Mes publications</h1>
+        <h1 class="text-3xl sm:text-4xl font-extrabold font-display text-white">Publications : articles et analyses</h1>
         <p class="text-white/70 mt-4 text-base max-w-xl mx-auto"><?= number_format($total) ?> publication<?= $total > 1 ? 's' : '' ?> à découvrir</p>
     </div>
 </div>

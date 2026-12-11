@@ -2,7 +2,13 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "À propos - Joie Enseignante";
+$page_title = "À propos de la plateforme Joie Enseignante";
+$page_description = "Découvrez Joie Enseignante : une plateforme pensée pour partager des cours, des articles et des ressources pédagogiques avec les enseignants et les étudiants.";
+$page_keywords = "Joie Enseignante, plateforme pédagogique, ressources enseignants, littérature, éducation Bénin";
+$breadcrumbs = [
+    ['Accueil', SITE_URL . '/'],
+    ['À propos', SITE_URL . '/about.php'],
+];
 
 include "../includes/header.php";
 ?>

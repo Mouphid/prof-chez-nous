@@ -2,7 +2,9 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "Politique de confidentialité - Joie Enseignante";
+$page_title = "Politique de confidentialité | Joie Enseignante";
+$page_description = "Comment Joie Enseignante protège vos données personnelles : données collectées, cookies, partage, durée de conservation et exercice de vos droits.";
+$page_keywords = "politique de confidentialité, données personnelles, cookies, RGPD, code du numérique Bénin";
 
 include "../includes/header.php";
 ?>

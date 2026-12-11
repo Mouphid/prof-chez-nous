@@ -2,7 +2,9 @@
 require_once "../config/config.php";
 require_once "../includes/functions.php";
 
-$page_title = "Mentions légales - Joie Enseignante";
+$page_title = "Mentions légales | Joie Enseignante";
+$page_description = "Éditeur, directeur de la publication, hébergement et propriété intellectuelle de la plateforme Joie Enseignante (Sylvestre Djouamon, Cotonou, Bénin).";
+$page_keywords = "mentions légales, éditeur, hébergement, Joie Enseignante";
 
 include "../includes/header.php";
 ?>
