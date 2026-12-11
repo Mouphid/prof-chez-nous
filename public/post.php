@@ -74,10 +74,18 @@ $user_liked = $has_liked->fetchColumn() > 0;
 
 $__titre_seo = trim((string)$post['title']);
 if (mb_strlen($__titre_seo) > 60) {
-    $__titre_seo = rtrim(mb_substr($__titre_seo, 0, 57)) . '…';
+    $__coupe = mb_substr($__titre_seo, 0, 57);
+    $__coupe = preg_replace('/\s+\S*$/u', '', $__coupe);
+    $__titre_seo = rtrim($__coupe, " ,;:.-–—") . '…';
 }
 $page_title = $__titre_seo . ' | Joie Enseignante';
-$page_description = mb_substr(trim(!empty($post['excerpt']) ? $post['excerpt'] : strip_tags((string)$post['content'])), 0, 158);
+
+// Description : sur une seule ligne, sans balises, 155 caractères environ.
+$__desc_brute = !empty($post['excerpt']) ? $post['excerpt'] : strip_tags((string)$post['content']);
+$__desc_brute = trim(preg_replace('/\s+/u', ' ', html_entity_decode((string)$__desc_brute, ENT_QUOTES, 'UTF-8')));
+$page_description = mb_strlen($__desc_brute) > 158
+    ? rtrim(mb_substr($__desc_brute, 0, 155)) . '…'
+    : $__desc_brute;
 $page_keywords = trim(($post['category_name'] ?? 'littérature') . ', ' . $post['title'] . ', littérature africaine, analyse littéraire, Joie Enseignante');
 $page_image = !empty($post['main_image']) ? SITE_URL . '/uploads/images/' . $post['main_image'] : null;
 $breadcrumbs = [

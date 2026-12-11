@@ -67,7 +67,10 @@ $link_token  = $purchase ? $token : '';
 
 $objectifs = course_objectives($course);
 $page_title = $course['title'] . " : cours en ligne | Joie Enseignante";
-$page_description = mb_substr(trim((string)$course['description']), 0, 158);
+$__desc_brute = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string)$course['description']), ENT_QUOTES, 'UTF-8')));
+$page_description = mb_strlen($__desc_brute) > 158
+    ? rtrim(mb_substr($__desc_brute, 0, 155)) . '…'
+    : $__desc_brute;
 $page_keywords = $course['title'] . ', cours de littérature, cours en ligne, chapitres PDF, vidéos pédagogiques, Joie Enseignante';
 $breadcrumbs = [
     ['Accueil', SITE_URL . '/'],
