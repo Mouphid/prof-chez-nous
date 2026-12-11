@@ -19,19 +19,20 @@ Options -Indexes
 # ─── Forcer HTTPS ───
 # À conserver : une fois le certificat SSL actif sur OVH, tout le trafic
 # passe automatiquement en https://.
+# ─── Un seul domaine de référence : www → sans www ───
+# Évite le contenu dupliqué aux yeux des moteurs de recherche.
+# Placé avant la règle HTTPS pour n'avoir qu'une seule redirection.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} ^www\.joie-enseignante\.com$ [NC]
+    RewriteRule ^ https://joie-enseignante.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-</IfModule>
-
-# ─── Un seul domaine de référence : www → sans www ───
-# Évite le contenu dupliqué aux yeux des moteurs de recherche.
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteCond %{HTTP_HOST} ^www\.joie-enseignante\.com$ [NC]
-    RewriteRule ^ https://joie-enseignante.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 # ─── Headers de sécurité ───
